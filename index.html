@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPP &mdash; The Body's Reset Button</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text:       #1C1917;
+            --text-2:     #57534E;
+            --text-3:     #A8A29E;
+            --accent:     #2563EB;
+            --accent-bg:  #EFF4FF;
+            --cool:       #DC2626;
+            --cool-bg:    #FEF2F2;
+            --border:     #E7E5E4;
+            --bg:         #FAFAF7;
+            --surface:    #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cool) 0%, var(--accent) 100%);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* ---- Header ---- */
+        .header { margin-bottom: 2.5rem; }
+        .header-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-2);
+        }
+
+        /* ---- Nav ---- */
+        .nav {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav button {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-3);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .nav button:hover { color: var(--text-2); }
+        .nav button.active {
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom-color: var(--accent);
+        }
+
+        /* ---- Pages ---- */
+        .page { display: none; }
+        .page.active { display: block; animation: appear 0.25s ease; }
+        @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ---- Typography ---- */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.5rem;
+        }
+        .section-label.warm { color: var(--accent); }
+        .section-label.cool { color: var(--cool); }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .body-text {
+            font-size: 0.95rem;
+            color: var(--text-2);
+            line-height: 1.8;
+        }
+        .body-text + .body-text { margin-top: 0.75rem; }
+        .body-text strong { color: var(--text); font-weight: 600; }
+
+        .timing {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-3);
+            float: right;
+            margin-top: 0.2rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        /* ---- Callout ---- */
+        .callout {
+            border-left: 3px solid var(--border);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .callout.warm { border-left-color: var(--accent); background: var(--accent-bg); }
+        .callout.cool { border-left-color: var(--cool); background: var(--cool-bg); }
+        .callout .callout-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.4rem;
+        }
+        .callout.warm .callout-label { color: var(--accent); }
+        .callout.cool .callout-label { color: var(--cool); }
+        .callout p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+        .callout p strong { color: var(--text); }
+        .callout p + p { margin-top: 0.6rem; }
+
+        /* ---- Steps ---- */
+        .steps { margin: 1.5rem 0; }
+        .step {
+            display: flex;
+            gap: 1rem;
+            align-items: baseline;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-3);
+            flex-shrink: 0;
+            width: 1.5rem;
+            text-align: right;
+        }
+        .step-content { flex: 1; }
+        .step-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .step-hint { font-size: 0.82rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+
+        /* ---- Letter grid (T-I-P-P) ---- */
+        .letter-grid { margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+        .letter-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+            overflow: hidden;
+        }
+        .letter-card:hover { border-color: var(--accent); }
+        .letter-card.active { border-color: var(--accent); }
+        .letter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+        }
+        .letter-char {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            width: 2.4rem;
+            height: 2.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: var(--accent-bg);
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .letter-card.cool-card .letter-char { color: var(--cool); background: var(--cool-bg); }
+        .letter-card.cool-card.active { border-color: var(--cool); }
+        .letter-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+        .letter-brief {
+            font-size: 0.85rem;
+            color: var(--text-3);
+        }
+        .letter-detail {
+            display: none;
+            padding: 0 1.25rem 1.25rem 5.05rem;
+            border-top: 1px solid var(--border);
+            margin-top: 0;
+            padding-top: 1rem;
+            background: var(--bg);
+        }
+        .letter-card.active .letter-detail { display: block; }
+        .letter-detail p {
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+        .letter-detail p + p { margin-top: 0.65rem; }
+        .letter-detail .micro-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-top: 0.85rem;
+            margin-bottom: 0.15rem;
+            display: block;
+        }
+        .letter-detail .micro-label.warn { color: var(--cool); }
+
+        /* ---- THERMOMETER ---- */
+        .therm-wrap {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1.75rem;
+            margin: 1.75rem 0;
+            align-items: stretch;
+        }
+        .therm {
+            position: relative;
+            width: 70px;
+            justify-self: center;
+            border-radius: 36px;
+            background: linear-gradient(to top,
+                #16A34A 0%,
+                #16A34A 30%,
+                #FACC15 50%,
+                #F97316 70%,
+                #DC2626 100%);
+            cursor: pointer;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.08);
+            user-select: none;
+            touch-action: none;
+            min-height: 380px;
+        }
+        .therm-tick {
+            position: absolute;
+            left: -10px;
+            right: -10px;
+            height: 1px;
+            background: rgba(255,255,255,0.55);
+            pointer-events: none;
+        }
+        .therm-tick-label {
+            position: absolute;
+            right: 100%;
+            margin-right: 14px;
+            transform: translateY(-50%);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-3);
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .therm-tick-zone {
+            position: absolute;
+            left: 100%;
+            margin-left: 14px;
+            transform: translateY(-50%);
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-3);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .therm-handle {
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            height: 6px;
+            background: var(--text);
+            border-radius: 3px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            transform: translateY(-50%);
+            pointer-events: none;
+            transition: top 0.12s ease;
+        }
+        .therm-readout {
+            position: absolute;
+            left: 100%;
+            margin-left: 14px;
+            transform: translateY(-50%);
+            background: var(--text);
+            color: var(--surface);
+            padding: 0.25rem 0.55rem;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            pointer-events: none;
+            white-space: nowrap;
+            transition: top 0.12s ease;
+        }
+        .therm-readout::before {
+            content: '';
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 4px solid transparent;
+            border-right-color: var(--text);
+        }
+
+        .therm-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            padding: 1.25rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s;
+        }
+        .therm-card.zone-crisis { border-color: var(--cool); }
+        .therm-card.zone-high { border-color: #F97316; }
+        .therm-card.zone-mid { border-color: #FACC15; }
+        .therm-card.zone-low { border-color: #16A34A; }
+
+        .therm-zone-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.3rem;
+        }
+        .therm-zone-label.zone-crisis { color: var(--cool); }
+        .therm-zone-label.zone-high { color: #C2410C; }
+        .therm-zone-label.zone-mid { color: #A16207; }
+        .therm-zone-label.zone-low { color: #15803D; }
+
+        .therm-skill {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+        .therm-body {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-2);
+            margin-bottom: 0.85rem;
+            line-height: 1.55;
+        }
+        .therm-body::before { content: '\201C'; }
+        .therm-body::after { content: '\201D'; }
+        .therm-why {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+        .therm-why strong { color: var(--text); font-weight: 600; }
+        .therm-why + .therm-why { margin-top: 0.55rem; }
+
+        .therm-scenarios {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+        .therm-scenario-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.35rem 0.75rem;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-2);
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+        .therm-scenario-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--surface);
+        }
+        .therm-scenario-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        /* ---- Discussion ---- */
+        .questions { margin: 1.5rem 0; }
+        .question { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .question:last-child { border-bottom: none; }
+        .question-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.3rem; }
+        .question-text { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.7; }
+        .question-note { font-size: 0.82rem; font-style: italic; color: var(--text-3); margin-top: 0.3rem; }
+
+        /* ---- Options grid ---- */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+        .option {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            background: var(--surface);
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .option:hover { border-color: var(--accent); }
+        .option.selected { border-color: var(--accent); background: var(--accent-bg); }
+        .option-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+        .option-desc {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.65;
+        }
+
+        /* ---- Page nav ---- */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .page-nav button {
+            background: none; border: none; font-family: inherit;
+            font-size: 0.9rem; font-weight: 500; color: var(--accent);
+            cursor: pointer; padding: 0.5rem 0; transition: opacity 0.15s;
+        }
+        .page-nav button:hover { opacity: 0.7; }
+        .page-nav .ghost { visibility: hidden; }
+
+        /* ---- Footer ---- */
+        .footer {
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+            text-align: center; font-size: 0.8rem; color: var(--text-3); line-height: 1.8;
+        }
+        .footer strong { color: var(--text-2); font-weight: 600; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 600px) {
+            .container { padding: 2rem 1.25rem 3rem; }
+            h1 { font-size: 1.8rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .therm-wrap { grid-template-columns: 80px 1fr; gap: 1.25rem; }
+            .therm { width: 56px; min-height: 340px; }
+            .therm-tick-label { font-size: 0.65rem; margin-right: 10px; }
+            .therm-tick-zone { font-size: 0.62rem; margin-left: 10px; }
+            .therm-readout { font-size: 0.72rem; padding: 0.2rem 0.45rem; margin-left: 10px; }
+            .letter-detail { padding-left: 1.25rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="header-label">Distress Tolerance &mdash; Adolescent Group</div>
+        <h1>TIPP</h1>
+        <p class="subtitle">When the smoke alarm is going off and talking won't reach you, the body has a reset button.</p>
+    </header>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage(0, this)">Welcome</button>
+        <button onclick="showPage(1, this)">Crisis brain</button>
+        <button onclick="showPage(2, this)">T &middot; I &middot; P &middot; P</button>
+        <button onclick="showPage(3, this)">Thermometer</button>
+        <button onclick="showPage(4, this)">Discussion</button>
+        <button onclick="showPage(5, this)">Closing</button>
+    </nav>
+
+    <!-- ============ PAGE 0: WELCOME ============ -->
+    <div class="page active">
+
+        <div class="section-label warm">Welcome</div>
+        <h2><span class="timing">8 to 10 min</span>About today</h2>
+        <p class="body-text">TIPP is the skill you reach for when distress is so loud your thinking brain has gone offline. Not the everyday irritated, not the school-is-annoying. The actual <strong>my body is going sideways and I can't talk myself out of this</strong> moments.</p>
+        <p class="body-text">There are four pieces. <strong>T</strong>emperature, <strong>I</strong>ntense exercise, <strong>P</strong>aced breathing, <strong>P</strong>aired muscle relaxation. Each one talks directly to your nervous system instead of trying to reason with it. Today we figure out which piece fits which moment, using a thermometer that shows what your body is actually doing.</p>
+
+        <div class="callout warm">
+            <div class="callout-label">Confidentiality</div>
+            <p>What's shared here stays here. Names, stories, details, all of it is protected. The only exception is safety.</p>
+        </div>
+
+        <div class="callout">
+            <div class="callout-label">Pass</div>
+            <p><strong>You can pass at any point.</strong> No explanation needed. If something doesn't fit right now, say "pass" and we move on.</p>
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">Medical safety</div>
+            <p>Cold-water and intense-exercise pieces of TIPP can interact with cardiac issues, low heart rate, electrolyte instability, and some medications. If you are on activity restriction or your medical team hasn't cleared you for these, the breathing and muscle pieces are still yours. We will name this throughout.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Check-in</div>
+        <h2><span class="timing">10 to 12 min</span>Bridge questions</h2>
+        <p class="body-text">Pick whichever lands. We are warming up to talk about the loud moments, so the entry is gentle.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">When in the last week did your brain feel like a fire alarm?</div>
+                    <div class="step-hint">Where did you feel it first &mdash; chest, throat, jaw, behind the eyes? You don't have to tell the story, just locate it.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">Who was in the room the last time your nervous system went sideways?</div>
+                    <div class="step-hint">Did they know? If they didn't, what did you do with your face?</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">Name a time this week you knew exactly which skill would help and didn't use it.</div>
+                    <div class="step-hint">What was in the way &mdash; the skill felt stupid, you felt stupid, you wanted to feel bad longer, you didn't want to be the one regulating?</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button class="ghost">&#8592; Back</button>
+            <button onclick="showPage(1, document.querySelectorAll('.nav button')[1])">Crisis brain &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 1: CRISIS BRAIN ============ -->
+    <div class="page">
+
+        <div class="section-label warm">Why TIPP</div>
+        <h2><span class="timing">10 to 12 min</span>The smoke alarm and the fire</h2>
+        <p class="body-text">There's a part of your brain called the <strong>amygdala</strong>. Picture it as a smoke alarm. It does not check whether the smoke is from toast or from a real fire. It just yells. When it yells loud enough, it shuts down a different part called the <strong>prefrontal cortex</strong>, which is the part that talks, plans, weighs options, and uses skills like ACCEPTS or DEAR MAN.</p>
+        <p class="body-text">This is the trick: above a certain level of distress, <strong>the part of you that knows how to use skills is the part that just got shut down.</strong> So you cannot think your way out. You have to start with the body. That's what TIPP is. It is the skill you use to bring the alarm volume down enough that the rest of your skills can come back online.</p>
+
+        <div class="callout warm">
+            <div class="callout-label">The matching principle</div>
+            <p><strong>TIPP is for SUDs 70 and up.</strong> SUDs means Subjective Units of Distress, your 0 to 100 read on how loud the alarm is right now.</p>
+            <p>Below 70 you have access to your thinking brain. Use a regular skill. Above 70 your thinking brain is offline and reasoning won't reach you. Use TIPP first, then once it's quieter, try the regular skill.</p>
+            <p>Using TIPP at SUDs 40 is overkill. Trying ACCEPTS at SUDs 90 doesn't work, and then you decide skills don't work for you. Both errors are common.</p>
+        </div>
+
+        <div class="section-label cool">A note on the body</div>
+        <h2>Borrowing what's already wired in</h2>
+        <p class="body-text">TIPP is not punishment. It is not a self-harm replacement, even though one piece of it is sometimes used that way. It is borrowing reflexes your nervous system already has, the same ones seals use when they dive, the same ones a baby uses when their face touches cold water. You did not have to install this software. You're using factory-installed hardware.</p>
+
+        <div class="page-nav">
+            <button onclick="showPage(0, document.querySelectorAll('.nav button')[0])">&#8592; Welcome</button>
+            <button onclick="showPage(2, document.querySelectorAll('.nav button')[2])">T &middot; I &middot; P &middot; P &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 2: T·I·P·P LETTER GRID ============ -->
+    <div class="page">
+
+        <div class="section-label warm">The four pieces</div>
+        <h2><span class="timing">15 to 18 min</span>T &middot; I &middot; P &middot; P</h2>
+        <p class="body-text">Tap a letter to open it. Each piece works on the body through a different door. The first two work fast and hard. The second two work slower and stay portable.</p>
+
+        <div class="letter-grid">
+
+            <div class="letter-card cool-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">T</div>
+                    <div>
+                        <div class="letter-name">Temperature</div>
+                        <div class="letter-brief">Cold to the face. The body's hardwired reset.</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>About 50 degree water on your cheeks, eyes, and forehead, for 30 seconds, holding your breath. Or a gel pack or ziplock of ice in the same place. The cold tricks a nerve that runs across your face into firing the same signal it would fire if you were underwater. Within 15 to 30 seconds your heart slows, blood moves toward your brain and core, and the parasympathetic side of your nervous system takes over.</p>
+                    <p>This is the same reflex that lets seals stay calm under the ice. You have it too.</p>
+                    <span class="micro-label">Use when</span>
+                    <p>SUDs 80 and up. Panic, dissociation climbing, urge to self-harm climbing, the moment after a fight where your body is shaking and your thoughts are gone.</p>
+                    <span class="micro-label warn">Medical caution</span>
+                    <p>The dive reflex slows the heart. If you have a low resting heart rate, an eating disorder with cardiac involvement, electrolyte instability, or take a beta-blocker, the full face-in-water version is not for you. Cold pack on the back of the neck or holding an ice cube in the hand still gives you a cold sensory anchor without the cardiac load. Check with your medical team.</p>
+                </div>
+            </div>
+
+            <div class="letter-card cool-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">I</div>
+                    <div>
+                        <div class="letter-name">Intense exercise</div>
+                        <div class="letter-brief">About 20 minutes, heart rate up. Burn what's already in the system.</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Your body has already dumped adrenaline and is running cortisol. The point is not "exercise is healthy." The point is to <strong>spend</strong> what is already in your bloodstream, fast. Sprinting in place, jumping jacks, running stairs, push-ups to failure. Match the intensity of the emotion.</p>
+                    <p>After about 15 to 20 minutes your nervous system reads the message that the threat has been responded to and starts to come down.</p>
+                    <span class="micro-label">Use when</span>
+                    <p>SUDs 80 and up, you have access to space, you are medically cleared. Especially good for the post-binge spiral, the post-fight body buzz, and the moment you almost left the house to do something you did not want to do.</p>
+                    <span class="micro-label warn">Medical caution</span>
+                    <p>If you are on activity restriction, this skill is not currently yours. That is a medical floor, not a punishment, and not a sign your skill set is less than. Substitute with the breathing and muscle pieces. If you notice an urge to use exercise to compensate for food, that urge is information. Tell your individual therapist.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">P</div>
+                    <div>
+                        <div class="letter-name">Paced breathing</div>
+                        <div class="letter-brief">Exhale longer than the inhale. About six breaths per minute.</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Try about 5 seconds in, 7 seconds out. The exhale is the part that activates the calming side of your nervous system. Lengthening it spends more time in that mode. Around six breaths per minute is the resonance frequency where the heart and the breath sync up and the system actually shifts. You will feel it in a few minutes.</p>
+                    <p>This is the most portable piece. Nobody can see you doing it. You can do it under a desk, in a car, in a bathroom stall, on the bus.</p>
+                    <span class="micro-label">Use when</span>
+                    <p>SUDs 50 to 80. Pre-class panic, mid-test, mid-conversation with a parent, the moment you notice your shoulders have been by your ears for an hour.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">P</div>
+                    <div>
+                        <div class="letter-name">Paired muscle relaxation</div>
+                        <div class="letter-brief">Tense on the inhale, release on the exhale, name the release.</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Pick a muscle group. Fists, shoulders, jaw, feet, calves. Inhale and tense it for about 5 seconds. Exhale and release for about 10 seconds. Say the word "release" or "let go" in your head as you let go. Move to the next group.</p>
+                    <p>The contrast between tense and released gives your nervous system a clear signal that something has changed. Pairing it with the breath compounds the effect.</p>
+                    <span class="micro-label">Use when</span>
+                    <p>SUDs 30 to 60. When you can't tell what your body is doing. When you are dissociating in a place you can't leave (classroom, family dinner). When you can't sleep because the day is still under your skin.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(1, document.querySelectorAll('.nav button')[1])">&#8592; Crisis brain</button>
+            <button onclick="showPage(3, document.querySelectorAll('.nav button')[3])">Thermometer &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 3: THERMOMETER ============ -->
+    <div class="page">
+
+        <div class="section-label warm">Practice</div>
+        <h2><span class="timing">15 to 20 min</span>The TIPP thermometer</h2>
+        <p class="body-text">Drag the bar, click anywhere on the thermometer, or pick a scenario. The card on the right tells you which TIPP piece your body is asking for at that level. The point is not to memorize a chart. The point is to feel the matching: <strong>different SUDs, different skill.</strong></p>
+
+        <div class="therm-wrap">
+            <div class="therm" id="therm">
+                <div class="therm-tick" style="bottom: 100%;"><span class="therm-tick-label">100</span><span class="therm-tick-zone">Crisis</span></div>
+                <div class="therm-tick" style="bottom: 75%;"><span class="therm-tick-label">75</span><span class="therm-tick-zone">High</span></div>
+                <div class="therm-tick" style="bottom: 50%;"><span class="therm-tick-label">50</span><span class="therm-tick-zone">Moderate</span></div>
+                <div class="therm-tick" style="bottom: 25%;"><span class="therm-tick-label">25</span><span class="therm-tick-zone">Low</span></div>
+                <div class="therm-tick" style="bottom: 0%;"><span class="therm-tick-label">0</span><span class="therm-tick-zone">Baseline</span></div>
+                <div class="therm-handle" id="therm-handle" style="top: 20%;"></div>
+                <div class="therm-readout" id="therm-readout" style="top: 20%;">SUDs 80</div>
+            </div>
+
+            <div class="therm-card" id="therm-card">
+                <div class="therm-zone-label" id="therm-zone-label">Crisis &middot; SUDs 80+</div>
+                <div class="therm-skill" id="therm-skill">Temperature or Intense exercise</div>
+                <div class="therm-body" id="therm-body">I can't hear what people are saying. My skin feels weird.</div>
+                <div class="therm-why" id="therm-why"><strong>Why this skill.</strong> Above 70 the thinking brain is offline. You need a fast physiological intervention, not a thought. Cold to the face triggers the dive reflex within 30 seconds. Intense exercise burns what's already in your bloodstream.</div>
+                <div class="therm-why" id="therm-why-2"><strong>Then.</strong> Once you've dropped 20 SUDs, paced breathing or PMR can finish the job. Then a regular skill becomes possible.</div>
+
+                <div class="therm-scenarios">
+                    <button class="therm-scenario-btn" onclick="setSuds(95, this)">Ex texts "we need to talk"</button>
+                    <button class="therm-scenario-btn" onclick="setSuds(90, this)">Mom found the wrappers</button>
+                    <button class="therm-scenario-btn" onclick="setSuds(85, this)">Post-binge, scrolling at 12:40 AM</button>
+                    <button class="therm-scenario-btn" onclick="setSuds(75, this)">Presenting in 8 minutes</button>
+                    <button class="therm-scenario-btn" onclick="setSuds(60, this)">Group-chat screenshot in third period</button>
+                    <button class="therm-scenario-btn" onclick="setSuds(40, this)">Annoyed about the schedule</button>
+                    <button class="therm-scenario-btn" onclick="setSuds(20, this)">Just here, kind of bored</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout">
+            <div class="callout-label">A common mistake</div>
+            <p>Reaching for TIPP at SUDs 35 trains your nervous system to need bigger and bigger interventions for ordinary stress. Reaching for ACCEPTS at SUDs 90 fails because your thinking brain is offline, and then you decide "skills don't work for me." Match the dose to the moment.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(2, document.querySelectorAll('.nav button')[2])">&#8592; T &middot; I &middot; P &middot; P</button>
+            <button onclick="showPage(4, document.querySelectorAll('.nav button')[4])">Discussion &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 4: DISCUSSION ============ -->
+    <div class="page">
+
+        <div class="section-label warm">Group process</div>
+        <h2><span class="timing">10 min</span>Discussion</h2>
+        <p class="body-text">Pick the question that bothers you most. The one you almost want to skip is usually the one with something in it.</p>
+
+        <div class="questions">
+            <div class="question">
+                <div class="question-label">Resistance</div>
+                <div class="question-text">What stops you from using a skill that you already know works?</div>
+                <div class="question-note">Watch for the "it feels fake" response. Name that the skill working and the skill feeling stupid are not opposites. Push for which skill, which moment, which exact thought arrived in the second before you didn't use it.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Witnesses</div>
+                <div class="question-text">Who in your life is allowed to know you are using TIPP, in real time? Who isn't?</div>
+                <div class="question-note">Surfaces the shame-of-needing-it directly. Don't collapse it with reassurance. Let the asymmetry sit. The teen who says "no one" is naming a treatment plan item, not a one-liner.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Function</div>
+                <div class="question-text">Is there a part of you that wants the dysregulation to keep going? What does that part get out of it?</div>
+                <div class="question-note">High-risk prompt. Run only after group cohesion is established. ED population will hear this as a question about restriction or purge urges; let them. The job is to make the function visible, not to argue the part out of existence.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Future</div>
+                <div class="question-text">When you imagine your future self at twenty-four using TIPP in a bathroom at work, does that feel like recovery or like failure?</div>
+                <div class="question-note">Targets the recovery-as-erasure fantasy that drives relapse in this population. Hold the dialectic. Needing the skill at twenty-four is not a sign the work didn't take. It is the work taking.</div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(3, document.querySelectorAll('.nav button')[3])">&#8592; Thermometer</button>
+            <button onclick="showPage(5, document.querySelectorAll('.nav button')[5])">Closing &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 5: CLOSING ============ -->
+    <div class="page">
+
+        <div class="section-label warm">This week</div>
+        <h2><span class="timing">5 min</span>Pick one</h2>
+        <p class="body-text">One TIPP piece, one situation, one practice attempt. Not all four. Not "whenever I'm dysregulated." One.</p>
+
+        <div class="options-grid">
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Cold &middot; rehearse</div>
+                <div class="option-desc">A bowl of cold water on the bathroom counter, 30 seconds, at a neutral SUDs, just to know the move. Medical clearance assumed.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Exercise &middot; pre-load</div>
+                <div class="option-desc">Pick a place and a move. Stairs, sprints in your room, jumping jacks. Run it once this week before you need it.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Breathing &middot; daily anchor</div>
+                <div class="option-desc">Three rounds of 5 in, 7 out, twice a day. Same place, same time. Build the muscle so it's there when you need it.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">PMR &middot; before sleep</div>
+                <div class="option-desc">Four muscle groups, tense and release with the breath, every night this week. Notice if sleep changes.</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Checkout</div>
+        <h2>One sentence</h2>
+        <p class="body-text">One thing you're taking with you, and one specific moment in the next 48 hours where you will try the piece you picked.</p>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Push for specificity. "I'll try breathing when I'm stressed" is not a plan, it's a wish. "I'll do five rounds of paced breathing on the bus to school tomorrow morning" is a plan. The difference is whether the future self can find the moment.</p>
+        </div>
+
+        <div class="footer">
+            <strong>Crisis resources</strong><br>
+            988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong><br>
+            Crisis Text Line: text <strong>HOME</strong> to 741741
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(4, document.querySelectorAll('.nav button')[4])">&#8592; Discussion</button>
+            <button class="ghost">&#8594;</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showPage(i, btn) {
+    document.querySelectorAll('.page').forEach((p, j) => p.classList.toggle('active', j === i));
+    document.querySelectorAll('.nav button').forEach((b, j) => b.classList.toggle('active', j === i));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleLetter(card) {
+    const wasActive = card.classList.contains('active');
+    card.parentElement.querySelectorAll('.letter-card').forEach(c => c.classList.remove('active'));
+    if (!wasActive) card.classList.add('active');
+}
+
+function selectOption(el) {
+    el.closest('.options-grid').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+// ---- THERMOMETER ----
+const therm = document.getElementById('therm');
+const handle = document.getElementById('therm-handle');
+const readout = document.getElementById('therm-readout');
+const card = document.getElementById('therm-card');
+const zoneLabelEl = document.getElementById('therm-zone-label');
+const skillEl = document.getElementById('therm-skill');
+const bodyEl = document.getElementById('therm-body');
+const whyEl = document.getElementById('therm-why');
+const why2El = document.getElementById('therm-why-2');
+
+const ZONES = [
+    {
+        min: 80, max: 100,
+        zone: 'crisis',
+        label: 'Crisis · SUDs 80 to 100',
+        skill: 'Temperature or Intense exercise',
+        body: 'I am going to do the thing. I am already halfway to doing the thing.',
+        why: '<strong>Why this skill.</strong> Above 70 the thinking brain is offline. You need a fast physiological intervention, not a thought. Cold to the face triggers the dive reflex within 30 seconds. Intense exercise burns what is already in your bloodstream.',
+        why2: '<strong>Then.</strong> Once you have dropped 20 SUDs, paced breathing or PMR can finish the job. Then a regular skill becomes possible.'
+    },
+    {
+        min: 70, max: 79,
+        zone: 'crisis',
+        label: 'High crisis · SUDs 70 to 79',
+        skill: 'Temperature, Intense exercise, or fast Paced breathing',
+        body: 'I cannot hear what people are saying. My skin feels weird.',
+        why: '<strong>Why this skill.</strong> Crisis range starts here. The thinking brain is unreliable. Lead with the body. If you cannot do cold or exercise (medical, location), start paced breathing immediately and do it longer than feels necessary.',
+        why2: '<strong>Then.</strong> Reassess after 5 minutes. If you have dropped under 60, ACCEPTS or self-soothe can take over.'
+    },
+    {
+        min: 50, max: 69,
+        zone: 'high',
+        label: 'High · SUDs 50 to 69',
+        skill: 'Paced breathing, plus Paired muscle relaxation',
+        body: 'I am in it. I can fake it for one more class but I cannot sit through dinner.',
+        why: '<strong>Why this skill.</strong> You still have access to language and choice. Cold and intense exercise are overkill at this level. Paced breathing (5 in, 7 out) at six breaths per minute syncs heart and breath and pulls the system down.',
+        why2: '<strong>Then.</strong> Once you are under 50, this is the zone where ACCEPTS, IMPROVE, and self-soothe actually land. Stack one of those next.'
+    },
+    {
+        min: 30, max: 49,
+        zone: 'mid',
+        label: 'Moderate · SUDs 30 to 49',
+        skill: 'Paired muscle relaxation, or a regular skill',
+        body: 'Something is off but I can still do my homework.',
+        why: '<strong>Why this skill.</strong> This is not crisis range. TIPP is not the right tool. PMR can ground you if you cannot tell what your body is doing. Otherwise: ACCEPTS, opposite action, self-soothe with the five senses, mindfulness of current emotion.',
+        why2: '<strong>Watch for.</strong> The pull to use TIPP here. Reaching for big interventions at moderate distress trains your nervous system to need them for ordinary moments.'
+    },
+    {
+        min: 0, max: 29,
+        zone: 'low',
+        label: 'Baseline · SUDs 0 to 29',
+        skill: 'No TIPP needed',
+        body: 'Nothing. I am just here.',
+        why: '<strong>Why no skill.</strong> Baseline is not something to fix. This is the level at which mindfulness, problem-solving, and ordinary life skills work. If a problem needs solving, solve it.',
+        why2: '<strong>Practice opportunity.</strong> Use this zone to <em>rehearse</em> TIPP at neutral SUDs so the moves are in your body before you need them. The first crisis use should not be the first use.'
+    }
+];
+
+function getZone(suds) {
+    for (const z of ZONES) {
+        if (suds >= z.min && suds <= z.max) return z;
+    }
+    return ZONES[ZONES.length - 1];
+}
+
+function setSuds(suds, btnEl) {
+    suds = Math.max(0, Math.min(100, Math.round(suds)));
+    const topPct = 100 - suds;
+    handle.style.top = topPct + '%';
+    readout.style.top = topPct + '%';
+    readout.textContent = 'SUDs ' + suds;
+
+    const z = getZone(suds);
+    card.classList.remove('zone-crisis', 'zone-high', 'zone-mid', 'zone-low');
+    card.classList.add('zone-' + z.zone);
+    zoneLabelEl.classList.remove('zone-crisis', 'zone-high', 'zone-mid', 'zone-low');
+    zoneLabelEl.classList.add('zone-' + z.zone);
+
+    zoneLabelEl.textContent = z.label;
+    skillEl.textContent = z.skill;
+    bodyEl.textContent = z.body;
+    whyEl.innerHTML = z.why;
+    why2El.innerHTML = z.why2;
+
+    document.querySelectorAll('.therm-scenario-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+}
+
+function sudsFromEvent(e) {
+    const rect = therm.getBoundingClientRect();
+    const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+    const yFromTop = clientY - rect.top;
+    const pct = 1 - (yFromTop / rect.height);
+    return pct * 100;
+}
+
+let dragging = false;
+function startDrag(e) {
+    dragging = true;
+    setSuds(sudsFromEvent(e));
+    e.preventDefault();
+}
+function moveDrag(e) {
+    if (!dragging) return;
+    setSuds(sudsFromEvent(e));
+    e.preventDefault();
+}
+function endDrag() { dragging = false; }
+
+therm.addEventListener('mousedown', startDrag);
+window.addEventListener('mousemove', moveDrag);
+window.addEventListener('mouseup', endDrag);
+therm.addEventListener('touchstart', startDrag, { passive: false });
+window.addEventListener('touchmove', moveDrag, { passive: false });
+window.addEventListener('touchend', endDrag);
+
+setSuds(80);
+</script>
+</body>
+</html>
